@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST")
     if ($username != - 1 && $password != - 1)
     {
         include_once 'db.php';
-        $result = pg_query($dbconn, "SELECT password, patient_id, employee_id FROM user_account WHERE username = '$username';");
+        $result = pg_query_params($dbconn, "SELECT password, patient_id, employee_id FROM user_account WHERE username = $1;", array($username));
         $hashedPass = pg_fetch_row($result);
         if (!$dbconn)
         {
@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST")
                 {
 
                     //verify type of employee
-                    $eID = pg_fetch_row(pg_query($dbconn, "SELECT employee_id FROM user_account WHERE username = '$username';"));
+                    $eID = pg_fetch_row(pg_query_params($dbconn, "SELECT employee_id FROM user_account WHERE username = $1;", array($username)));
 
                     $eSIN = pg_fetch_row(pg_query($dbconn, "SELECT employee_sin FROM Employee WHERE employee_id = '$eID[0]';"));
 
